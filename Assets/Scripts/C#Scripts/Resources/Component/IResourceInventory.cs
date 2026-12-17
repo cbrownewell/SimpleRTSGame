@@ -1,5 +1,7 @@
 
 
+using System;
+
 public interface IResourceInventory
 {
     /// <summary>
@@ -23,4 +25,9 @@ public interface IResourceInventory
     /// </summary>
     /// <returns></returns>
     bool InventoryFull();
+
+    /// <summary>
+    /// Invoked when the inventory changes state, by emptying or adding to it.
+    /// </summary>
+    public event Action<ResourceType> InventoryChanged;
 }
